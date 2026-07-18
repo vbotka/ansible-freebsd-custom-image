@@ -16,7 +16,6 @@ template_wpa_supplicant.conf.2_description: |
                psk: '"my_password"'
                disabled: 0
 
-template_wpa_supplicant.conf.2_note: |
-
+template_wpa_supplicant.conf.2_note:
   - "Some values must be double-quoted."
   - "See https://wiki.archlinux.org/title/wpa_supplicant"
