@@ -1,28 +1,22 @@
 # freebsd_custom_image
 
-[![quality](https://img.shields.io/ansible/quality/27910)](https://galaxy.ansible.com/vbotka/freebsd_custom_image)
 [![Build Status](https://app.travis-ci.com/vbotka/ansible-freebsd-custom-image.svg?branch=master)](https://app.travis-ci.com/vbotka/ansible-freebsd-custom-image)
-[![Documentation Status](https://readthedocs.org/projects/docs/badge/?version=latest)](https://ansible-freebsd-custom-image.readthedocs.io/en/latest/)
-[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
+[![Documentation Status](https://readthedocs.org/projects/ansible-freebsd-custom-image/badge/?version=latest)](https://ansible-freebsd-custom-image.readthedocs.io/en/latest/)
+[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://docs.freebsd.org/en/articles/bsdl-gpl/)
 [![GitHub tag](https://img.shields.io/github/v/tag/vbotka/ansible-freebsd-custom-image)](https://github.com/vbotka/ansible-freebsd-custom-image/tags)
 
-This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.custom_image](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/custom_image)
+This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.custom_image](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/custom_image/).
 
-[Ansible role.](https://galaxy.ansible.com/vbotka/freebsd_custom_image/) FreeBSD. Download, mount, and customize system images.
+[Ansible role](https://galaxy.ansible.com/vbotka/freebsd_custom_image/) to download, mount, and customize FreeBSD system images.
 
-[Documentation at readthedocs.io](https://ansible-freebsd-custom-image.readthedocs.io)
-
-Feel free to [share your feedback and report issues](https://github.com/vbotka/ansible-freebsd-custom-image/issues).
-
-[Contributions are welcome](https://github.com/firstcontributions/first-contributions).
-
+[Documentation at Read the Docs](https://ansible-freebsd-custom-image.readthedocs.io).
 
 ## Requirements
 
 ### Collections
 
-* ansible.posix
-* community.general
+- `ansible.posix`
+- `community.general`
 
 ### Roles
 
@@ -30,36 +24,23 @@ Feel free to [share your feedback and report issues](https://github.com/vbotka/a
 
 ## Notes
 
-* By default, the role is not idempotent. At least 4 tasks will be reported changed: 1) Create
-  memory disk 2) Mount mdX partitions 3) Unmount mount points 4) Detach memory disk.
+- By default, the role is not idempotent. At least 4 tasks will be reported as
+  changed: (1) create memory disk, (2) mount `mdX` partitions, (3) unmount mount
+  points, and (4) detach memory disk.
 
-* Setting `cimage_umount=false` will keep the memory disk attached and partitions mounted. This
-  will make the role idempotent.
+- Setting `cimage_umount=false` will keep the memory disk attached and the
+  partitions mounted. This will make the role idempotent.
 
-* The role doesn’t support check and diff "--check --diff"
-
-
-### Ansible lint
-
-Use the configuration file *.ansible-lint.local* when running
-*ansible-lint*. Some rules might be disabled and some warnings might
-be ignored. See the notes in the configuration file.
-
-```bash
-shell> ansible-lint -c .ansible-lint.local
-```
-
+- The role doesn't support check and diff mode (`--check --diff`).
 
 ## References
 
-- [18.9. Memory Disks - FreeBSD Handbook](https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/disks-virtual.html)
-- [32.3. Wireless Networking - FreeBSD Handbook](https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/network-wireless.html)
-
+- [Memory Disks - FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/disks/#disks-virtual)
+- [Wireless Networks - FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/network/#network-wireless)
 
 ## License
 
-[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
-
+[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://docs.freebsd.org/en/articles/bsdl-gpl/)
 
 ## Author Information
 
