@@ -7,6 +7,10 @@ cimage_debug: false
 # Display classified debug output.
 cimage_debug_classified: false
 
+# Environment.
+cimage_environment:
+  CRYPTOGRAPHY_OPENSSL_NO_LEGACY: '1'
+
 # Test sanity.
 cimage_sanity: false
 cimage_sanity_quiet: true

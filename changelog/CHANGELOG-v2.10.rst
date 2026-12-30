@@ -10,12 +10,15 @@ vbotka.freebsd_custom_image 2.10 Release Notes
 
 Release Summary
 ---------------
+Add variable cimage_environment.
 
 Major Changes
 -------------
 
 Minor Changes
 -------------
+* Add variable cimage_environment default={CRYPTOGRAPHY_OPENSSL_NO_LEGACY: '1'}
+* Update tasks.
 
 
 2.10.0

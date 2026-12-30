@@ -23,13 +23,12 @@
     group: "{{ cimage_group | d(omit) }}"
     mode: "{{ cimage_mode_dir | d(omit) }}"
 
-- name: Checksums
+- name: Checksums.
   when: cimage_get_checksums | bool
   block:
 
-    - name: "Download: Get checksums"
-      environment:
-        CRYPTOGRAPHY_OPENSSL_NO_LEGACY: '1'
+    - name: "Download: Get checksums."
+      environment: "{{ cimage_environment }}"
       ansible.builtin.get_url:
         url: "{{ [item.site, item.checksum] | community.general.path_join }}"
         dest: "{{ [cimage_dir, item.checksum] | community.general.path_join }}"
@@ -40,7 +39,7 @@
       loop_control:
         label: "{{ item.checksum }}"
 
-    - name: "Download: Read checksums"
+    - name: "Download: Read checksums."
       changed_when: false
       check_mode: false
       ansible.builtin.command:
@@ -65,14 +64,13 @@
         label: "{{ item.image }}"
         extended: true
 
-- name: Images
+- name: Images.
   when: cimage_get_images | bool
   block:
 
-    - name: "Download: Get images"
+    - name: "Download: Get images."
       when: cresult.results[ansible_loop.index0].stdout is defined
-      environment:
-        CRYPTOGRAPHY_OPENSSL_NO_LEGACY: '1'
+      environment: "{{ cimage_environment }}"
       vars:
         algorithm: "{{ cresult.results[ansible_loop.index0].stdout.split() | first | lower }}"
         checksum: "{{ cresult.results[ansible_loop.index0].stdout.split() | last }}"

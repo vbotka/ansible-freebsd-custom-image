@@ -12,7 +12,7 @@
   ansible.builtin.debug:
     msg: "{{ '{}'.format(msg) }}"
 
-- name: "Mount: Create mount points"
+- name: "Mount: Create mount points."
   when: cimage_mount_points_create | bool # Note 2.
   tags: cimage_mount_points
   ansible.builtin.file:
@@ -21,7 +21,7 @@
     mode: "{{ cimage_mount_mode }}"
   loop: "{{ cimage_mount_points }}"
 
-- name: "Mount: Attach memory disk" # noqa: var-naming[no-role-prefix]
+- name: "Mount: Attach memory disk." # noqa: var-naming[no-role-prefix]
   vars:
     al_mdconfig_file: "{{ cimage_dir }}/{{ cimage_mount_file }}"
   ansible.builtin.include_role:

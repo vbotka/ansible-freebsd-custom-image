@@ -1,5 +1,5 @@
 ---
-- name: "Unpack: Unpack images"
+- name: "Unpack: Unpack images."
   when: extension in cimage_unpack_ext
   vars:
     dest: "{{ item.image | splitext | first }}"
